@@ -502,6 +502,33 @@ td.act .btn{margin-left:4px}
   .tbl--orders td:nth-child(6){grid-area:5/1;align-self:center}
   .tbl--orders td:nth-child(8){grid-area:6/1/7/3;display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
   .tbl--orders td:nth-child(8) .btn{flex:1;justify-content:center;min-height:40px}
+  /* Dimsum Stock is the page you use standing up in the kitchen, and its seven
+     column table pushed Add / Remove off the right edge at 390px. Each product
+     becomes a card: name and status on top, the four numbers in a row, then the
+     buttons at full size. */
+  .tbl--stock thead{display:none}
+  .tbl--stock,.tbl--stock tbody,.tbl--stock tr,.tbl--stock td{display:block;width:auto}
+  .tbl--stock tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:15px 16px;border-top:1px solid rgba(36,30,30,.07)}
+  .tbl--stock tr:first-child{border-top:0}
+  .tbl--stock tr td{padding:0;border:0;background:none;text-align:left}
+  .tbl--stock td:nth-child(1){grid-area:1/1/2/2}
+  .tbl--stock td:nth-child(6){grid-area:1/2;justify-self:end}
+  .tbl--stock td:nth-child(2){grid-area:2/1;font-size:12.5px;color:var(--muted)}
+  .tbl--stock td:nth-child(2)::before{content:"Price "}
+  .tbl--stock td:nth-child(3){grid-area:2/2;text-align:right}
+  .tbl--stock td:nth-child(3)::before{content:"Kitchen ";font-size:12.5px;color:var(--muted);font-weight:500}
+  .tbl--stock td:nth-child(4){grid-area:3/1;font-size:12.5px;color:var(--muted)}
+  .tbl--stock td:nth-child(4)::before{content:"In shops "}
+  .tbl--stock td:nth-child(5){grid-area:3/2;text-align:right;font-weight:700}
+  .tbl--stock td:nth-child(5)::before{content:"Total ";font-size:12.5px;color:var(--muted);font-weight:500}
+  /* two even buttons per row: Add | Remove, then Send to shop full width,
+     then Edit | Delete. Nothing is a different size to anything else. */
+  .tbl--stock td:nth-child(7){grid-area:4/1/5/3;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+  .tbl--stock td:nth-child(7) .btn{width:100%;justify-content:center;min-height:42px;padding-left:10px;padding-right:10px}
+  .tbl--stock td:nth-child(7) .btn:nth-child(3){grid-column:1/3}
+  .tbl--stock td:nth-child(7) .btn:nth-child(4){grid-column:1/2;grid-row:3}
+  .tbl--stock td:nth-child(7) .btn:nth-child(5){grid-column:2/3;grid-row:3}
+
   /* the shop stock block and the money ledger read as cards too: a five column
      table at 390px hides the number on the right, which is the one you want */
   .tbl--shops thead,.tbl--ledger thead{display:none}
@@ -2205,7 +2232,7 @@ td.act .btn{margin-left:4px}
       stat('Out of stock', db.products.filter(function (p) { return p.kitchen <= 0; }).length, 'No packs in kitchen', db.products.some(function (p) { return p.kitchen <= 0; }), { n: db.products.filter(function (p) { return p.kitchen <= 0; }).length, k: 'int' }) +
       '</div>';
     if (!db.products.length) return html + panel('Products', '', emptyBox('No products yet', 'Add a product, for example "Siomay Ayam", then add packs.', 'Add product', 'product-modal'));
-    html += panel('Products', 'Use the buttons to add, remove or send packs', '<div class="tbl-wrap"><table><thead><tr><th>Product</th><th class="num">Price / pack</th><th class="num">In kitchen</th><th class="num">In shops</th><th class="num">Total</th><th>Status</th><th class="act">Actions</th></tr></thead><tbody>' +
+    html += panel('Products', 'Use the buttons to add, remove or send packs', '<div class="tbl-wrap"><table class="tbl--stock"><thead><tr><th>Product</th><th class="num">Price / pack</th><th class="num">In kitchen</th><th class="num">In shops</th><th class="num">Total</th><th>Status</th><th class="act">Actions</th></tr></thead><tbody>' +
       db.products.map(function (p) {
         var s = packsInShops(p);
         var st = p.kitchen <= 0 ? '<span class="pill out">Out</span>' : p.kitchen <= 5 ? '<span class="pill low">Low</span>' : '<span class="pill ok">OK</span>';

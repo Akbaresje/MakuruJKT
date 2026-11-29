@@ -1016,7 +1016,7 @@
       stat('Out of stock', db.products.filter(function (p) { return p.kitchen <= 0; }).length, 'No packs in kitchen', db.products.some(function (p) { return p.kitchen <= 0; }), { n: db.products.filter(function (p) { return p.kitchen <= 0; }).length, k: 'int' }) +
       '</div>';
     if (!db.products.length) return html + panel('Products', '', emptyBox('No products yet', 'Add a product, for example "Siomay Ayam", then add packs.', 'Add product', 'product-modal'));
-    html += panel('Products', 'Use the buttons to add, remove or send packs', '<div class="tbl-wrap"><table><thead><tr><th>Product</th><th class="num">Price / pack</th><th class="num">In kitchen</th><th class="num">In shops</th><th class="num">Total</th><th>Status</th><th class="act">Actions</th></tr></thead><tbody>' +
+    html += panel('Products', 'Use the buttons to add, remove or send packs', '<div class="tbl-wrap"><table class="tbl--stock"><thead><tr><th>Product</th><th class="num">Price / pack</th><th class="num">In kitchen</th><th class="num">In shops</th><th class="num">Total</th><th>Status</th><th class="act">Actions</th></tr></thead><tbody>' +
       db.products.map(function (p) {
         var s = packsInShops(p);
         var st = p.kitchen <= 0 ? '<span class="pill out">Out</span>' : p.kitchen <= 5 ? '<span class="pill low">Low</span>' : '<span class="pill ok">OK</span>';
