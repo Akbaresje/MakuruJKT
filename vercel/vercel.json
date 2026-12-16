@@ -3,11 +3,11 @@
   "framework": null,
   "rewrites": [
     {
-      "source": "/((?!api/|og-image\\.png$).*)",
+      "source": "/((?!api/|og-image\\.png$|apple-touch-icon\\.png$|icon-512\\.png$|favicon\\.svg$|site\\.webmanifest$).*)",
       "destination": "/index.html"
     },
     {
-      "source": "/((?!api/).*)",
+      "source": "/((?!api/|og-image\\.png$|apple-touch-icon\\.png$|icon-512\\.png$|favicon\\.svg$|site\\.webmanifest$).*)",
       "destination": "/index.html"
     }
   ],
@@ -40,6 +40,27 @@
           "key": "Cache-Control",
           "value": "public, max-age=0, must-revalidate"
         }
+      ]
+    },
+    {
+      "source": "/site.webmanifest",
+      "headers": [
+        { "key": "Content-Type", "value": "application/manifest+json" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
+    },
+    {
+      "source": "/apple-touch-icon.png",
+      "headers": [
+        { "key": "Content-Type", "value": "image/png" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
+      ]
+    },
+    {
+      "source": "/icon-512.png",
+      "headers": [
+        { "key": "Content-Type", "value": "image/png" },
+        { "key": "Cache-Control", "value": "public, max-age=86400" }
       ]
     },
     {

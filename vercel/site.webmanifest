@@ -1,0 +1,13 @@
+{
+  "name": "makuru.",
+  "short_name": "makuru.",
+  "description": "Dimsum stock, shops and orders.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FAF5EB",
+  "theme_color": "#FAF5EB",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

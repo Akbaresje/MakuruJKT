@@ -14,6 +14,12 @@ html = f"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>makuru.</title>
 <meta name="theme-color" content="#FAF5EB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="makuru.">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" href="data:image/svg+xml;base64,{icon}">
 <meta name="description" content="Dimsum stock, packs at each shop, pre-orders and the month's money. Base kitchen Belmore, NSW.">
 <!-- link previews: WhatsApp, iMessage, Slack and Telegram all read these -->
@@ -70,3 +76,13 @@ core_dst = (ROOT.parent/'vercel/lib/core.mjs')
 if core_src.exists() and core_dst.parent.exists():
     core_dst.write_text(core_src.read_text())
     print('  ->', core_dst)
+
+# iOS home-screen icon and PWA metadata: keep these real files at the site root.
+import shutil
+icons = ROOT/'site-icons'
+for dst_dir in ('../deploy', '../server/public', '../vercel'):
+    d = (ROOT / dst_dir).resolve()
+    if d.exists():
+        for name in ('apple-touch-icon.png', 'icon-512.png', 'favicon.svg', 'site.webmanifest'):
+            shutil.copyfile(icons/name, d/name)
+        print('  icons ->', d)
