@@ -5,7 +5,6 @@ fonts = (ROOT/'fonts/fonts-inline.css').read_text()
 css = (ROOT/'styles.css').read_text()
 mk_css = (ROOT/'mascot/mascot.css').read_text()
 mk_js = (ROOT/'mascot/mascot.js').read_text()
-icon = base64.b64encode((ROOT/'favicon.svg').read_bytes()).decode()
 js = (ROOT/'app.js').read_text()
 html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -17,10 +16,9 @@ html = f"""<!DOCTYPE html>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="makuru.">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon-v2.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" href="data:image/svg+xml;base64,{icon}">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon-v2.png">
 <meta name="description" content="Dimsum stock, packs at each shop, pre-orders and the month's money. Base kitchen Belmore, NSW.">
 <!-- link previews: WhatsApp, iMessage, Slack and Telegram all read these -->
 <meta property="og:type" content="website">
@@ -83,6 +81,6 @@ icons = ROOT/'site-icons'
 for dst_dir in ('../deploy', '../server/public', '../vercel'):
     d = (ROOT / dst_dir).resolve()
     if d.exists():
-        for name in ('apple-touch-icon.png', 'icon-512.png', 'favicon.svg', 'site.webmanifest'):
+        for name in ('apple-touch-icon.png', 'icon-512.png', 'favicon.png', 'apple-touch-icon-v2.png', 'icon-512-v2.png', 'favicon-v2.png', 'favicon.svg', 'site.webmanifest'):
             shutil.copyfile(icons/name, d/name)
         print('  icons ->', d)
